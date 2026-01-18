@@ -73,7 +73,8 @@ public class GameToJSONConverter {
         boolean showAllRoles = game.hasGameFinished() || role == Identity.FASCIST
                 || (role == Identity.HITLER && game.getPlayerList().size() <= 6);
 
-        System.out.println("Show all roles: " + showAllRoles);
+        System.out.println("Show all roles: " + showAllRoles + " (gameFinished=" + game.hasGameFinished()
+                + ", userRole=" + role + ", playerCount=" + game.getPlayerList().size() + ")");
 
         for (int i = 0; i < playerList.size(); i++) {
             JSONObject playerObj = new JSONObject();
@@ -85,6 +86,12 @@ public class GameToJSONConverter {
             if (player.getUsername().equals(userName) || showAllRoles) {
                 String id = player.getIdentity().toString();
                 playerObj.put("id", id);
+            } else {
+                // Log when we're not including a role, especially if the game has finished
+                if (game.hasGameFinished()) {
+                    System.err.println("WARNING: Game has finished but not including role for player "
+                            + player.getUsername() + " (requesting user: " + userName + ")");
+                }
             }
             playerObj.put("investigated", player.hasBeenInvestigated());
 
