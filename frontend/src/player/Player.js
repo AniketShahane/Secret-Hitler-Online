@@ -115,7 +115,7 @@ class Player extends Component {
      *          If this.props.showRole, appends a formatted version of "({@code this.props.role"})"
      */
     getAltText() {
-        if (this.props.showRole) {
+        if (this.props.showRole && this.props.role !== undefined && this.props.role !== null) {
             return this.getNameWithYouTag() + this.capitalizeFirstOnly(this.props.role);
         } else {
             return this.getNameWithYouTag();
@@ -145,7 +145,8 @@ class Player extends Component {
 
         let identity_components;
         // Conditionally rendered so information is not visible in Inspector view
-        if (this.props.showRole) {
+        // Only show role if showRole is true AND role is defined
+        if (this.props.showRole && this.props.role !== undefined && this.props.role !== null) {
             identity_components = <>
                     <img id="player-identity-icon"
                          className={this.getClassName()}
@@ -219,8 +220,8 @@ class Player extends Component {
 Player.defaultProps = {
     isBusy: false,
     name: "Name Here",
-    role: "FASCIST",
-    showRole: true,
+    role: undefined,
+    showRole: false,
     disabled: false,
     disabledText: "EXECUTED",
     useAsButton: false,

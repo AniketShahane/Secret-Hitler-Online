@@ -288,6 +288,12 @@ export default function PlayerDisplay(
         // Skip votes for players that are not alive.
         const showVote = index + start < playerVotesVisible && playerData.alive;
 
+        // Determine if we should show the role for this player
+        const playerRole = playerData[PLAYER_IDENTITY];
+        const showRoleForPlayer = props.showRoles
+          ? playerRole !== undefined  // If showRoles is true, only show if role exists
+          : shouldShowRole(props.gameState, playerName);
+
         return (
           <div id={"player-display-text-container"} key={playerName}>
             {label}
@@ -297,8 +303,8 @@ export default function PlayerDisplay(
                 !props.showVotes &&
                 props.showBusy
               } // Do not show while voting.
-              role={playerData[PLAYER_IDENTITY]}
-              showRole={shouldShowRole(props.gameState, playerName)}
+              role={playerRole}
+              showRole={showRoleForPlayer}
               highlight={playerName === props.user}
               disabled={disabled}
               disabledText={disabledText}
